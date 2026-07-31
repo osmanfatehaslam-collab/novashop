@@ -1,0 +1,54 @@
+:root {
+  --bg: #f7f7f3;
+  --card: #fff;
+  --text: #181a1f;
+  --muted: #6f7580;
+  --line: #e6e6df;
+  --accent: #1f3f33;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: Inter, Arial, sans-serif; background: var(--bg); color: var(--text); }
+button, select { font: inherit; }
+button { cursor: pointer; }
+.navbar { width: min(1160px, 92%); margin: 0 auto; padding: 24px 0; display: flex; justify-content: space-between; align-items: center; }
+.logo { text-decoration: none; color: var(--text); font-size: 1.35rem; font-weight: 900; }
+.logo span { color: #6a806e; }
+.cart-btn { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 10px 16px; }
+.cart-btn span { background: var(--text); color: white; border-radius: 50%; padding: 2px 7px; margin-left: 5px; }
+.hero { width: min(1160px, 92%); margin: 35px auto 70px; min-height: 470px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center; }
+.eyebrow { font-size: 11px; letter-spacing: .18em; font-weight: 900; color: #708170; margin-bottom: 10px; }
+.hero h1 { font-size: clamp(3rem, 7vw, 5.8rem); line-height: .95; letter-spacing: -.06em; }
+.hero p:not(.eyebrow) { color: var(--muted); max-width: 520px; margin: 22px 0; font-size: 1.08rem; line-height: 1.7; }
+.primary { display: inline-block; text-decoration: none; background: var(--text); color: #fff; border-radius: 12px; padding: 13px 18px; font-weight: 800; border: 0; }
+.hero-card { min-height: 360px; border-radius: 30px; padding: 35px; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(145deg, #d7dfd6, #aebead); }
+.hero-card span { font-size: .8rem; margin-bottom: 8px; }
+.hero-card strong { font-size: 2rem; }
+.hero-card small { margin-top: 8px; color: #445047; }
+.section { width: min(1160px, 92%); margin: 0 auto 80px; }
+.section-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 24px; gap: 20px; }
+.section h2 { font-size: 2rem; }
+select { padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.product { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.product-image { height: 210px; display: grid; place-items: center; font-size: 4rem; background: #e9ece7; }
+.product-body { padding: 18px; }
+.product-category { color: var(--muted); font-size: .8rem; }
+.product h3 { margin: 6px 0; }
+.product-price { font-weight: 900; }
+.add-btn { width: 100%; margin-top: 14px; border: 0; background: var(--text); color: #fff; border-radius: 10px; padding: 11px; font-weight: 800; }
+.cart-panel { position: fixed; top: 0; right: -430px; width: min(430px, 92vw); height: 100vh; background: #fff; z-index: 10; padding: 24px; display: flex; flex-direction: column; transition: right .25s ease; box-shadow: -20px 0 50px rgba(0,0,0,.12); }
+.cart-panel.open { right: 0; }
+.cart-head { display: flex; justify-content: space-between; align-items: center; }
+.close { border: 0; background: transparent; font-size: 1.2rem; }
+.cart-items { flex: 1; overflow-y: auto; padding: 20px 0; display: grid; gap: 12px; }
+.cart-row { border: 1px solid var(--line); border-radius: 12px; padding: 13px; display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+.cart-row p { color: var(--muted); font-size: .85rem; margin-top: 4px; }
+.remove { border: 0; background: transparent; color: #a14e58; font-size: .8rem; }
+.cart-footer { border-top: 1px solid var(--line); padding-top: 18px; }
+.cart-footer > div { display: flex; justify-content: space-between; margin-bottom: 14px; }
+.full { width: 100%; }
+.overlay { position: fixed; inset: 0; background: rgba(10, 14, 10, .4); opacity: 0; pointer-events: none; transition: opacity .25s ease; z-index: 9; }
+.overlay.open { opacity: 1; pointer-events: auto; }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .product-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .product-grid { grid-template-columns: 1fr; } .section-head { align-items: flex-start; flex-direction: column; } }

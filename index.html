@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaShop — Modern Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="#">Nova<span>Shop</span></a>
+    <button id="cartButton" class="cart-btn">Cart <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">NEW COLLECTION</p>
+        <h1>Simple products.<br>Better everyday.</h1>
+        <p>Explore practical essentials designed for modern life.</p>
+        <a href="#products" class="primary">Shop now</a>
+      </div>
+      <div class="hero-card">
+        <span>Featured</span>
+        <strong>Minimal Desk Set</strong>
+        <small>From Rs 8,999</small>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">OUR PICKS</p>
+          <h2>Popular products</h2>
+        </div>
+        <select id="categoryFilter">
+          <option value="all">All products</option>
+          <option value="Tech">Tech</option>
+          <option value="Lifestyle">Lifestyle</option>
+          <option value="Office">Office</option>
+        </select>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <aside id="cartPanel" class="cart-panel">
+    <div class="cart-head">
+      <h2>Your Cart</h2>
+      <button id="closeCart" class="close">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div><span>Total</span><strong id="cartTotal">Rs 0</strong></div>
+      <button id="checkout" class="primary full">Checkout</button>
+    </div>
+  </aside>
+
+  <div id="overlay" class="overlay"></div>
+  <script src="script.js"></script>
+</body>
+</html>
